@@ -8,7 +8,11 @@
 #   ruby kitforge-ruby-gems.rb floors NAME=VERSION:LEVEL ...
 #     raise NAME in Gemfile.lock to at least VERSION with `bundle lock --update NAME --conservative --strict --LEVEL`.
 #     A gem the lockfile does not contain is skipped and one already at or above the floor is left alone (a floor
-#     never lowers anything); a floor the update cannot reach fails the build.
+#     never lowers anything); a floor the update cannot reach fails the build. When upstream's Gemfile holds the fixed
+#     release back with a source `cooldown:` (OpenProject: rubygems.org, cooldown: 7), the update is retried once with
+#     `--cooldown <the floor release's own age in days>`: just far enough to admit that release, so anything newer
+#     stays held back, and --conservative --strict move only NAME (openproject 1324, 2026-12-01: websocket-driver 0.9.1,
+#     5 days old, is the first release clear of GHSA-5qm2-87xf-x3ff, GHSA-7c6x-34q5-4g2j and GHSA-pf93-24xc-xgxc).
 require "rubygems"
 require "rbconfig"
 
@@ -18,6 +22,19 @@ def pairs(args)
     abort "kitforge-ruby-gems: expected NAME=VERSION, got #{a.inspect}" if n.to_s.empty? || v.to_s.empty?
     [n, v]
   end
+end
+
+# The age in whole days of NAME VERSION's ruby-platform release on rubygems.org, or nil when it cannot be read.
+def gem_age_days(name, ver)
+  require "json"
+  require "net/http"
+  require "time"
+  rows = JSON.parse(Net::HTTP.get(URI("https://rubygems.org/api/v1/versions/#{name}.json")))
+  row = rows.find { |r| r["number"] == ver && [nil, "ruby"].include?(r["platform"]) }
+  row && ((Time.now - Time.parse(row["created_at"])) / 86_400).floor
+rescue StandardError => e
+  warn "kitforge-ruby-gems: #{name} #{ver}'s release date not read (#{e.class}: #{e.message})"
+  nil
 end
 
 def older(name, want)
@@ -92,8 +109,18 @@ when "floors"
       puts "kitforge-ruby-gems: floor #{name} >= #{ver}: already #{have.max}"
       next
     end
-    system("bundle", "lock", "--update", name, "--conservative", "--strict", "--#{level || 'minor'}", exception: true)
+    upd = ["bundle", "lock", "--update", name, "--conservative", "--strict", "--#{level || 'minor'}"]
+    system(*upd, exception: true)
     have = locked.(name)
+    unless have.all? { |v| v >= want }
+      age = gem_age_days(name, ver)
+      if age
+        puts "kitforge-ruby-gems: floor #{name} >= #{ver}: held back at #{have.min}; #{name} #{ver} is #{age} day(s) old, " \
+             "retrying with --cooldown #{age} (upstream's Gemfile cooldown, lifted only as far as this release)"
+        system(*upd, "--cooldown", age.to_s, exception: true)
+        have = locked.(name)
+      end
+    end
     abort "kitforge-ruby-gems: floor #{name} >= #{ver} not reached by --#{level || 'minor'} (lock has #{have.min})" unless have.all? { |v| v >= want }
     puts "kitforge-ruby-gems: floor #{name} >= #{ver}: now #{have.max}"
   end

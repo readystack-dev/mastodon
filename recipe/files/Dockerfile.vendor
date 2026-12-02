@@ -8,14 +8,14 @@ WORKDIR /ruby
 RUN curl -fsSLO https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz && curl -fsSL https://cache.ruby-lang.org/pub/ruby/index.txt -o index.txt && \
     awk -F'\t' '$1 == "ruby-4.0.10" && $2 ~ /\.tar\.gz$/ {print $4 "  ruby-4.0.10.tar.gz"}' index.txt | sha256sum -c - && \
     echo 'b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1  ruby-4.0.10.tar.gz' | sha256sum -c - && rm -f index.txt
-# NODE (asset build only): nodejs.org v24.22.3 linux-x64, pinned by sha256 and checked against SHASUMS256.txt.
+# NODE (asset build only): nodejs.org v24.23.0 linux-x64, pinned by sha256 and checked against SHASUMS256.txt.
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS nodedist
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 WORKDIR /nodedist
-RUN curl -fsSLO https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.gz && curl -fsSLO https://nodejs.org/dist/v24.22.3/SHASUMS256.txt && \
-    grep ' node-v24.22.3-linux-x64.tar.gz$' SHASUMS256.txt | sha256sum -c - && \
-    echo '061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2  node-v24.22.3-linux-x64.tar.gz' | sha256sum -c - && \
-    mkdir -p /opt/node && tar -xzf node-v24.22.3-linux-x64.tar.gz -C /opt/node --strip-components=1 --no-same-owner && \
+RUN curl -fsSLO https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.gz && curl -fsSLO https://nodejs.org/dist/v24.23.0/SHASUMS256.txt && \
+    grep ' node-v24.23.0-linux-x64.tar.gz$' SHASUMS256.txt | sha256sum -c - && \
+    echo '87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a  node-v24.23.0-linux-x64.tar.gz' | sha256sum -c - && \
+    mkdir -p /opt/node && tar -xzf node-v24.23.0-linux-x64.tar.gz -C /opt/node --strip-components=1 --no-same-owner && \
     rm -f /opt/node/CHANGELOG.md /opt/node/README.md /opt/node/LICENSE
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS downloads
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
@@ -43,6 +43,8 @@ RUN mkdir -p /ruby-gems && cd /ruby-gems && \
     gem fetch bundler -v "$BV" && \
     gem fetch json -v 2.21.2
 RUN ruby /tmp/kitforge-ruby-gems.rb install /ruby-gems json=2.21.2
+# dep_bumps -> gem floors in Gemfile.lock (never lowers a gem, never crosses the bump's level)
+RUN ruby /tmp/kitforge-ruby-gems.rb floors websocket-driver=0.9.1:minor websocket-extensions=0.2.0:minor
 # The gem cache the offline build installs from, proven complete by installing from it right here.
 RUN bundle config set --local without 'development:test' && \
     bundle config set --local path vendor/bundle && \
@@ -53,7 +55,7 @@ RUN bundle config set --local without 'development:test' && \
 COPY --from=nodedist /opt/node/ /usr/local/
 RUN node --version
 # source.npm_floors -> package.json resolutions (yarn), before the asset build installs
-RUN node -e "const p=require('./package.json');p.resolutions=Object.assign(p.resolutions||{},{'body-parser':'2.4.0','proxy-addr':'2.0.8','source-map-js':'1.2.2','undici':'8.12.2'});const _b={'body-parser':'2.4.0','proxy-addr':'2.0.8','source-map-js':'1.2.2','undici':'8.12.2'};for(const _k in _b){if(p.dependencies&&p.dependencies[_k]!==undefined)p.dependencies[_k]=_b[_k];if(p.devDependencies&&p.devDependencies[_k]!==undefined)p.devDependencies[_k]=_b[_k];}require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
+RUN node -e "const p=require('./package.json');p.resolutions=Object.assign(p.resolutions||{},{'body-parser':'2.4.0','proxy-addr':'2.0.8','source-map-js':'1.2.2','undici':'8.12.2','ws':'8.23.0'});const _b={'body-parser':'2.4.0','proxy-addr':'2.0.8','source-map-js':'1.2.2','undici':'8.12.2','ws':'8.23.0'};for(const _k in _b){if(p.dependencies&&p.dependencies[_k]!==undefined)p.dependencies[_k]=_b[_k];if(p.devDependencies&&p.devDependencies[_k]!==undefined)p.devDependencies[_k]=_b[_k];}require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
 ENV RAILS_ENV=production NODE_ENV=production SECRET_KEY_BASE_DUMMY=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN corepack enable
 RUN yarn workspaces focus --production @mastodon/mastodon
@@ -61,7 +63,7 @@ RUN bundle exec rails assets:precompile
 RUN rm -rf node_modules && yarn workspaces focus --production @mastodon/streaming && test -d node_modules/ws && rm -rf tmp/cache
 RUN rm -rf .git vendor/bundle tmp/cache log/production.log && chmod -R go-w .
 # source.npm_floors took: every copy of each package in the vendored tree is at its floor
-RUN node -e "const fs=require('fs'),path=require('path');const want={'body-parser':'2.4.0','proxy-addr':'2.0.8','source-map-js':'1.2.2','undici':'8.12.2'};const num=v=>String(v).split('-')[0].split('.').map(x=>parseInt(x,10)||0);const lt=(a,b)=>{const x=num(a),y=num(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)<(y[i]||0);}return false;};const seen={},bad=[];const walk=d=>{let es;try{es=fs.readdirSync(d,{withFileTypes:true});}catch(e){return;}const par=path.basename(d),gp=path.basename(path.dirname(d));for(const e of es){if(!e.isDirectory())continue;const p=path.join(d,e.name);const n=par==='node_modules'&&!e.name.startsWith('@')&&!e.name.startsWith('.')?e.name:(gp==='node_modules'&&par.startsWith('@')?par+'/'+e.name:null);if(n&&Object.prototype.hasOwnProperty.call(want,n)){let v=null;try{v=JSON.parse(fs.readFileSync(path.join(p,'package.json'),'utf8')).version;}catch(err){}if(v){(seen[n]=seen[n]||[]).push(v);if(lt(v,want[n]))bad.push(n+' '+v+' in '+p);}}walk(p);}};walk('.');for(const n of Object.keys(want))console.log('npm floor '+n+' >= '+want[n]+': '+(seen[n]?seen[n].length+' installed ('+[...new Set(seen[n])].join(', ')+')':'not installed'));if(bad.length){console.error('npm floors not reached: '+bad.join('; '));process.exit(1);}"
+RUN node -e "const fs=require('fs'),path=require('path');const want={'body-parser':'2.4.0','proxy-addr':'2.0.8','source-map-js':'1.2.2','undici':'8.12.2','ws':'8.23.0'};const num=v=>String(v).split('-')[0].split('.').map(x=>parseInt(x,10)||0);const lt=(a,b)=>{const x=num(a),y=num(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)<(y[i]||0);}return false;};const seen={},bad=[];const walk=d=>{let es;try{es=fs.readdirSync(d,{withFileTypes:true});}catch(e){return;}const par=path.basename(d),gp=path.basename(path.dirname(d));for(const e of es){if(!e.isDirectory())continue;const p=path.join(d,e.name);const n=par==='node_modules'&&!e.name.startsWith('@')&&!e.name.startsWith('.')?e.name:(gp==='node_modules'&&par.startsWith('@')?par+'/'+e.name:null);if(n&&Object.prototype.hasOwnProperty.call(want,n)){let v=null;try{v=JSON.parse(fs.readFileSync(path.join(p,'package.json'),'utf8')).version;}catch(err){}if(v){(seen[n]=seen[n]||[]).push(v);if(lt(v,want[n]))bad.push(n+' '+v+' in '+p);}}walk(p);}};walk('.');for(const n of Object.keys(want))console.log('npm floor '+n+' >= '+want[n]+': '+(seen[n]?seen[n].length+' installed ('+[...new Set(seen[n])].join(', ')+')':'not installed'));if(bad.length){console.error('npm floors not reached: '+bad.join('; '));process.exit(1);}"
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS debvendor
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \

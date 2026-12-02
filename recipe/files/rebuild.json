@@ -16,16 +16,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795644293,
-    "tree_hash": "sha256:e6fea5746ceae70c6b0e5bd1d1e0bfaf134b6851bda691746c7f1e1835142f95"
+    "source_date_epoch": 1796162360,
+    "tree_hash": "sha256:0d372d19a1766c0baf5d62b6edff3ce88ebc4b4954376567999b08472d7528cd"
   },
   "probe": {
     "skip": "this image needs db, redis (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:4d12fef0a084f1fab8092db143ecf1ab8efefcc35b51abe51ca7a46809b74388",
-    "image_manifest_digest": "sha256:2616072058fe63933e680002b12220a27a3fd14c3fd9edfce8e5933546ff5e83",
-    "name": "docker.io/readystack/mastodon:v4.7.6-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:a13284c1f2fb6f711485651c7f9aa8e85a433d4fd84e6ef19173a3e257da1fbe",
+    "image_manifest_digest": "sha256:8ca497a5784bac71b4b662409c49ad73c6fad10976da68de04b04537a3871db1",
+    "name": "docker.io/readystack/mastodon:v4.7.6-CE-ubuntu24.04-r4"
   }
 }

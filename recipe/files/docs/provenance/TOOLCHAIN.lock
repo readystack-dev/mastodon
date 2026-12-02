@@ -27,8 +27,21 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1295,
-  "dep_bumps": [],
+  "chain_id": 1325,
+  "dep_bumps": [
+    {
+      "level": "minor",
+      "module": "websocket-driver",
+      "to": "0.9.1",
+      "why": "GHSA-5qm2-87xf-x3ff, GHSA-7c6x-34q5-4g2j, GHSA-pf93-24xc-xgxc: websocket-driver 0.8.2 -> 0.9.1"
+    },
+    {
+      "level": "minor",
+      "module": "websocket-extensions",
+      "to": "0.2.0",
+      "why": "GHSA-5qm2-87xf-x3ff: websocket-extensions 0.1.5 -> 0.2.0"
+    }
+  ],
   "expected_residuals": [],
   "images": [
     {
@@ -137,8 +150,8 @@
     "commit": "a593c9420d2ff4664d448a9cb71bf8ed4ff0c29a",
     "commit_epoch": 1795081631,
     "node_dist": {
-      "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
-      "version": "24.22.3"
+      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
+      "version": "24.23.0"
     },
     "node_runtime": true,
     "npm_floors": [
@@ -161,6 +174,11 @@
         "module": "undici",
         "to": "8.12.2",
         "why": "verdict: undici None -> 8.12.2"
+      },
+      {
+        "module": "ws",
+        "to": "8.23.0",
+        "why": "GHSA-37g9-w4hg-h9qr: ws 8.21.3 -> 8.23.0"
       }
     ],
     "offline_build_cmds": [
@@ -189,9 +207,9 @@
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
       "version": "4.0.10"
     },
-    "source_date_epoch": 1795644293,
+    "source_date_epoch": 1796162360,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r3 was cut (2026-11-25T22:04:53Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r4 was cut (2026-12-01T21:59:20Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
     "vendor_downloads": [
       {
         "name": "vips-8.18.7.tar.xz",

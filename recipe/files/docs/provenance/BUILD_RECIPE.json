@@ -1,14 +1,14 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "mastodon",
-  "image": "readystack/mastodon:v4.7.6-CE-ubuntu24.04-r3",
+  "image": "readystack/mastodon:v4.7.6-CE-ubuntu24.04-r4",
   "build_method": "source-rebuild-ruby",
   "source": {
     "repo": "https://github.com/mastodon/mastodon",
     "ref": "v4.7.6",
     "commit": "a593c9420d2ff4664d448a9cb71bf8ed4ff0c29a",
-    "source_date_epoch": 1795644293,
-    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r3 was cut (2026-11-25T22:04:53Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
+    "source_date_epoch": 1796162360,
+    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r4 was cut (2026-12-01T21:59:20Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
     "ruby": {
       "version": "4.0.10",
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
@@ -29,8 +29,8 @@
       "_note": "UPDATE 2026-11-22: 4.0.10 is the newest 4.0 on ruby-lang.org (released 2026-11-18; index.txt sha256 and the release announcement; the tarball downloaded 2026-11-22 hashes to it). It replaces 4.0.9 for GHSA-34m4-m9fh-gqp5, GHSA-7x2q-68qv-6p8x, GHSA-3p8q-wmhx-vm2w (critical), CVE-2026-132825 and GHSA-87fm-7w84-j2px, GHSA-wpqw-5qxg-m68r, GHSA-7whj-cfh7-xgm4 (high): seven Regexp and String case-conversion bugs, some with public PoCs for remote code execution, fixed in 4.0.10, 3.4.13 and 3.3.14 (ruby-lang.org advisory, 2026-11-18). Earlier notes below were written for 4.0.9 and name it as it was then. Gemfile: ruby '>= 3.3.0', '< 4.1.0'; upstream's image uses 4.0.9 since v4.7.4 (4.0.6 before). 4.0.9 is the newest 4.0 on ruby-lang.org (index.txt sha256, 2026-10-28). --with-jemalloc links jemalloc into Ruby, which upstream's image does with patchelf; --enable-yjit needs rustc at build time (RUBY_YJIT_ENABLE=1 as upstream). gem_updates: Ruby 4.0.9's default json is 2.18.0 (/usr/local/lib/ruby/gems/4.0.0/specifications/default/json-2.18.0.gemspec in chain 806's image), inside GHSA-3m6g-2423-7cp3 / CVE-2026-33210 (high, fixed 2.19.2), which chain 806's verdict listed; the app itself loads the json 2.21.2 Mastodon v4.7.4's Gemfile.lock locks (vendor/bundle). gem_updates replaces Ruby's copy with that same 2.21.2, so the image carries one json (openproject's fix on the same Ruby)."
     },
     "node_dist": {
-      "version": "24.22.3",
-      "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
+      "version": "24.23.0",
+      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
       "_note": "Node 24, upstream's NODE_MAJOR_VERSION; nodejs.org's newest 24.x (scripts/node-pin.py). package.json: engines node >= 22, packageManager yarn@4.18.1 (corepack)."
     },
     "node_runtime": true,
@@ -55,9 +55,14 @@
         "module": "undici",
         "to": "8.12.2",
         "why": "verdict: undici None -> 8.12.2"
+      },
+      {
+        "module": "ws",
+        "to": "8.23.0",
+        "why": "GHSA-37g9-w4hg-h9qr: ws 8.21.3 -> 8.23.0"
       }
     ],
-    "_npm_floors_note": "The streaming server runs on the production node_modules the asset build leaves (source.node_runtime), so its npm packages ship and are scanned. The floors go into the root package.json as Yarn resolutions before the asset build (gen_dockerfile npm_override_lines), so both `yarn workspaces focus` runs resolve them (it does not install frozen), and the vendor stage then checks every copy in the vendored tree is at its floor. All four are in-range raises of transitive dependencies (no declared range is crossed). OSV lists no advisory against any of the four fixed releases (2026-11-01).",
+    "_npm_floors_note": "The streaming server runs on the production node_modules the asset build leaves (source.node_runtime), so its npm packages ship and are scanned. The floors go into the root package.json as Yarn resolutions before the asset build (gen_dockerfile npm_override_lines), so both `yarn workspaces focus` runs resolve them (it does not install frozen), and the vendor stage then checks every copy in the vendored tree is at its floor. All five are in-range raises of transitive dependencies (no declared range is crossed). OSV lists no advisory against any of the other four fixed releases (2026-11-01).",
     "app_dir": "/opt/mastodon",
     "build_packages": [
       "rustc",
