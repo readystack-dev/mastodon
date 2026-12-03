@@ -27,7 +27,7 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1325,
+  "chain_id": 1390,
   "dep_bumps": [
     {
       "level": "minor",
@@ -45,7 +45,7 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -207,9 +207,9 @@
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
       "version": "4.0.10"
     },
-    "source_date_epoch": 1796162360,
+    "source_date_epoch": 1796190778,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r4 was cut (2026-12-01T21:59:20Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r5 was cut (2026-12-02T05:52:58Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
     "vendor_downloads": [
       {
         "name": "vips-8.18.7.tar.xz",

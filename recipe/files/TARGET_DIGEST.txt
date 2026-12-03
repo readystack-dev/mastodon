@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:8ca497a5784bac71b4b662409c49ad73c6fad10976da68de04b04537a3871db1
-config_digest=sha256:a13284c1f2fb6f711485651c7f9aa8e85a433d4fd84e6ef19173a3e257da1fbe
-tag=readystack/mastodon:v4.7.6-CE-ubuntu24.04-r4
+image_manifest_digest=sha256:b00f5ce210760c1c21c690c69146ecfc7c767516c48cdb511ef2cd62edf55411
+config_digest=sha256:e0e8ac3a04945bb00757336dbcfac3a5db8cb369f51deb998495d70356f37b21
+tag=readystack/mastodon:v4.7.6-CE-ubuntu24.04-r5
 probe_port=3000
 probe_path=/health
 probe_timeout=1200

@@ -1,4 +1,4 @@
-# Provenance — Mastodon (`v4.7.6-CE-ubuntu24.04-r4`)
+# Provenance — Mastodon (`v4.7.6-CE-ubuntu24.04-r5`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-ruby`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796162360` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796190778` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/mastodon:v4.7.6-CE-ubuntu24.04-r4` — index digest `sha256:a92d0b91822e5a70b57c15c304aa1ae0bbb9af6e8bb9dbf3f28dec59c97ef718` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:8ca497a5784bac71b4b662409c49ad73c6fad10976da68de04b04537a3871db1` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/mastodon:v4.7.6-CE-ubuntu24.04-r5` — index digest `sha256:ec07c8ae6e77b29cb2668ddef33bb98d2cda4cddd94fad209ffa1f3ea9f29847` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:b00f5ce210760c1c21c690c69146ecfc7c767516c48cdb511ef2cd62edf55411` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/mastodon:v4.7.6-CE-ubuntu24.04-r4`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/mastodon:v4.7.6-CE-ubuntu24.04-r5`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-mastodon-v4.7.6-CE-ubuntu24.04-r4.trail.json`, published beside this archive and signed with the release key (`ReadyStack-mastodon-v4.7.6-CE-ubuntu24.04-r4.trail.json.sigstore`), and readable at https://readystack.dev/products/mastodon/trail/v4.7.6-CE-ubuntu24.04-r4.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-mastodon-v4.7.6-CE-ubuntu24.04-r5.trail.json`, published beside this archive and signed with the release key (`ReadyStack-mastodon-v4.7.6-CE-ubuntu24.04-r5.trail.json.sigstore`), and readable at https://readystack.dev/products/mastodon/trail/v4.7.6-CE-ubuntu24.04-r5.
 
