@@ -27,7 +27,7 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1390,
+  "chain_id": 1451,
   "dep_bumps": [
     {
       "level": "minor",
@@ -40,6 +40,12 @@
       "module": "websocket-extensions",
       "to": "0.2.0",
       "why": "GHSA-5qm2-87xf-x3ff: websocket-extensions 0.1.5 -> 0.2.0"
+    },
+    {
+      "level": "patch",
+      "module": "rack",
+      "to": "3.2.9",
+      "why": "GHSA-58mf-c3jj-277p, GHSA-frgv-948x-h96g: rack 3.2.8 -> 3.2.9"
     }
   ],
   "expected_residuals": [],
@@ -207,9 +213,9 @@
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
       "version": "4.0.10"
     },
-    "source_date_epoch": 1796190778,
+    "source_date_epoch": 1796349959,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r5 was cut (2026-12-02T05:52:58Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r6 was cut (2026-12-04T02:05:59Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
     "vendor_downloads": [
       {
         "name": "vips-8.18.7.tar.xz",

@@ -44,7 +44,7 @@ RUN mkdir -p /ruby-gems && cd /ruby-gems && \
     gem fetch json -v 2.21.2
 RUN ruby /tmp/kitforge-ruby-gems.rb install /ruby-gems json=2.21.2
 # dep_bumps -> gem floors in Gemfile.lock (never lowers a gem, never crosses the bump's level)
-RUN ruby /tmp/kitforge-ruby-gems.rb floors websocket-driver=0.9.1:minor websocket-extensions=0.2.0:minor
+RUN ruby /tmp/kitforge-ruby-gems.rb floors websocket-driver=0.9.1:minor websocket-extensions=0.2.0:minor rack=3.2.9:patch
 # The gem cache the offline build installs from, proven complete by installing from it right here.
 RUN bundle config set --local without 'development:test' && \
     bundle config set --local path vendor/bundle && \
