@@ -24,10 +24,20 @@
       "min_version": "2.6.1-2ubuntu0.7",
       "package": "libexpat1",
       "reason": "USN-9196-1: libexpat1 2.6.1-2ubuntu0.6 -> 2.6.1-2ubuntu0.7"
+    },
+    {
+      "min_version": "74.2-1ubuntu3.3",
+      "package": "libicu74",
+      "reason": "UBUNTU-CVE-2025-5222, USN-9584-1: libicu74 74.2-1ubuntu3.2 -> 74.2-1ubuntu3.3"
+    },
+    {
+      "min_version": "16.16-0ubuntu0.24.04.1",
+      "package": "libpq5",
+      "reason": "CVE-2026-116307, CVE-2026-116309, CVE-2026-116315, CVE-2026-116325 \u2026: libpq5 16.15-0ubuntu0.24.04.1 -> 16.16-0ubuntu0.24.04.1"
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1451,
+  "chain_id": 1503,
   "dep_bumps": [
     {
       "level": "minor",
@@ -213,9 +223,9 @@
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
       "version": "4.0.10"
     },
-    "source_date_epoch": 1796349959,
+    "source_date_epoch": 1796765085,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r6 was cut (2026-12-04T02:05:59Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r7 was cut (2026-12-08T21:24:45Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
     "vendor_downloads": [
       {
         "name": "vips-8.18.7.tar.xz",
