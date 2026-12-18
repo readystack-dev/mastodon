@@ -51,9 +51,9 @@
       "reason": "CVE-2026-102010, UBUNTU-CVE-2026-102010, USN-9787-1: gcc-14-base 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
     },
     {
-      "min_version": "5.38.2-3.2ubuntu0.8",
+      "min_version": "5.38.2-3.2ubuntu0.9",
       "package": "perl-base",
-      "reason": "USN-9806-1: perl-base 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8"
+      "reason": "USN-9884-1: perl-base 5.38.2-3.2ubuntu0.8 -> 5.38.2-3.2ubuntu0.9"
     },
     {
       "min_version": "1:4.13+dfsg1-4ubuntu3.4",
@@ -64,10 +64,20 @@
       "min_version": "1:4.13+dfsg1-4ubuntu3.4",
       "package": "passwd",
       "reason": "USN-9867-1: passwd 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
+    },
+    {
+      "min_version": "8.5.0-2ubuntu10.17",
+      "package": "curl",
+      "reason": "UBUNTU-CVE-2026-8926: curl 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
+    },
+    {
+      "min_version": "8.5.0-2ubuntu10.17",
+      "package": "libcurl4t64",
+      "reason": "UBUNTU-CVE-2026-8926: libcurl4t64 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1679,
+  "chain_id": 1705,
   "dep_bumps": [
     {
       "level": "minor",
@@ -253,9 +263,9 @@
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
       "version": "4.0.10"
     },
-    "source_date_epoch": 1797530538,
+    "source_date_epoch": 1797617081,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r10 was cut (2026-12-17T18:02:18Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v4.7.6-CE-ubuntu24.04-r11 was cut (2026-12-18T18:04:41Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a593c9420d2f, dated 2026-11-19T09:47:11Z (source.commit_epoch).",
     "vendor_downloads": [
       {
         "name": "vips-8.18.7.tar.xz",
